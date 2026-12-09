@@ -31,13 +31,18 @@ jobs:
       - name: Fetch upstream
         run: git fetch upstream
 
-      - name: Merge upstream changes
+      - name: Sync upstream changes
         run: |
-          git merge upstream/main --no-edit --allow-unrelated-histories || true
-          # If there are conflicts, prefer upstream version
-          git checkout --theirs . 2>/dev/null || true
-          git add -A
-          git diff --cached --quiet || git commit -m "Sync from upstream kernel/homebrew-tap"
+          # Sync upstream tree while preserving mirror-specific files and excluding .github/
+          # (GITHUB_TOKEN cannot push commits that modify .github/workflows/)
+          git rm -rf .
+          git checkout upstream/main -- .
+          git rm -rf --ignore-unmatch .github README.md
+          git checkout HEAD -- .github README.md
+          if ! git diff --cached --quiet; then
+            UPSTREAM_SHA=$(git rev-parse --short upstream/main)
+            git commit -m "Sync from upstream kernel/homebrew-tap (${UPSTREAM_SHA})"
+          fi
 
       - name: Push changes
         run: git push origin main
