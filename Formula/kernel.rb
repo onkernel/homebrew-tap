@@ -5,20 +5,20 @@
 class Kernel < Formula
   desc "Kernel CLI"
   homepage "https://github.com/kernel/cli"
-  version "0.56.0"
+  version "0.57.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/kernel/cli/releases/download/v0.56.0/kernel_0.56.0_darwin_amd64.tar.gz"
-      sha256 "5415979ec7b4ff43817794a9daeec62519ba0a82aa1ae920fd84d97e77d59685"
+      url "https://github.com/kernel/cli/releases/download/v0.57.0/kernel_0.57.0_darwin_amd64.tar.gz"
+      sha256 "9110860926ad0c78a3991eeacd4a2038aaad0f9beaa9b2a4c805115b32a01b07"
 
       define_method(:install) do
         bin.install "kernel"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/kernel/cli/releases/download/v0.56.0/kernel_0.56.0_darwin_arm64.tar.gz"
-      sha256 "1fdc7b9154e0f9f7e1ff92f67815aaf02f9d8b417ed5f7a5fb4582b32a3a4a59"
+      url "https://github.com/kernel/cli/releases/download/v0.57.0/kernel_0.57.0_darwin_arm64.tar.gz"
+      sha256 "fc21943603651306d5fc8a3e5f72cfdceb7fdc971a0c8ff138ac7cde77dd2c70"
 
       define_method(:install) do
         bin.install "kernel"
@@ -28,15 +28,15 @@ class Kernel < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/kernel/cli/releases/download/v0.56.0/kernel_0.56.0_linux_amd64.tar.gz"
-      sha256 "c8778486871fcd8a3c3922506295f3442d4838985b6bb6af94d3ccd27d8c1cd8"
+      url "https://github.com/kernel/cli/releases/download/v0.57.0/kernel_0.57.0_linux_amd64.tar.gz"
+      sha256 "8bce9aa99c29b7088aaa20d15e41cfc663e123eac3b9e47885dbb89b9a0046c8"
       define_method(:install) do
         bin.install "kernel"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/kernel/cli/releases/download/v0.56.0/kernel_0.56.0_linux_arm64.tar.gz"
-      sha256 "83c7f0d34c8b7beae68b058933ba82b66451fab3fac342f41f8c0f7c59ad332b"
+      url "https://github.com/kernel/cli/releases/download/v0.57.0/kernel_0.57.0_linux_arm64.tar.gz"
+      sha256 "f9bd4f78579ccf04e31b819f2888774c4f1170c0b93452511ff6fa029ee0bf60"
       define_method(:install) do
         bin.install "kernel"
       end
